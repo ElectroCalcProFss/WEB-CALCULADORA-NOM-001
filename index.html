@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora Eléctrica NOM-001-SEDE-2012 · Proyectos eléctricos en minutos</title>
-<meta name="description" content="Calcula circuitos, tableros, transformadores, canalizaciones y genera tu memoria de cálculo, unifilar DXF y presupuesto conforme a la NOM-001-SEDE-2012.">
+<meta name="description" content="Calcula circuitos, tableros, transformadores, canalizaciones, cortocircuito IEEE 141, malla de tierra IEEE 80, fotovoltaico 3D NASA POWER y genera tu memoria de cálculo en PDF y unifilar DXF.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#060B1E;--bg2:#0B132B;--sp:#111D42;--line:#1E2E5C;--ink:#F0F6FC;--mut:#8D9EC6;--or:#FF5A0A;--or2:#FF8A4D;--cy:#38BDF8;--ok:#34D399;--bad:#F87171;color-scheme:dark}
@@ -30,12 +30,12 @@ nav .links a{text-decoration:none;transition:color .2s}nav .links a:hover{color:
 section{padding:76px 0}h2{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin:0 0 10px;letter-spacing:-.015em;font-weight:600}
 .eyebrow{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin-bottom:10px;display:inline-flex;align-items:center;gap:8px}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or);box-shadow:0 0 8px var(--or)}
-.sub{color:var(--mut);max-width:600px;margin:0 0 32px;font-size:15px}
+.sub{color:var(--mut);max-width:640px;margin:0 0 32px;font-size:15px}
 /* hero */
 .hero{padding:68px 0 56px}.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 h1{font-size:clamp(32px,4.8vw,50px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em;font-weight:700}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),var(--or2),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{color:var(--mut);font-size:17px;max-width:500px;margin:0 0 26px;line-height:1.55}
+.hero p.lead{color:var(--mut);font-size:17px;max-width:520px;margin:0 0 26px;line-height:1.55}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chip{font:400 12px "IBM Plex Mono",monospace;padding:5px 10px;border:1px solid rgba(56,189,248,.2);border-radius:6px;color:var(--mut);background:rgba(11,19,43,.6)}
 .panel{padding:20px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7),0 0 30px -15px rgba(56,189,248,.2)}.dots{display:flex;gap:6px;margin-bottom:16px;align-items:center}.dots b{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots b:first-child{background:var(--or);box-shadow:0 0 8px var(--or)}.dots b:nth-child(2){background:var(--cy)}
 .dots span{margin-left:6px;font:12px "IBM Plex Mono",monospace;color:var(--mut)}
@@ -64,7 +64,7 @@ input[type=range]{accent-color:var(--or)}select:focus,input:focus{outline:1px so
 /* pasos y normas */
 .steps{counter-reset:s}.step{padding:18px;counter-increment:s}.step::before{content:counter(s,decimal-leading-zero);font:500 22px "IBM Plex Mono",monospace;color:var(--cy);display:block;margin-bottom:6px;text-shadow:0 0 12px rgba(56,189,248,.4)}.step h3{margin:0 0 6px;font-size:15px;font-weight:600}.step p{margin:0;color:var(--mut);font-size:13.5px}
 .norms{display:flex;flex-wrap:wrap;gap:8px}.norms span{padding:7px 12px;border:1px solid rgba(56,189,248,.2);border-radius:6px;background:rgba(11,19,43,.6);font:400 12.5px "IBM Plex Mono",monospace;color:var(--ink);transition:border-color .2s}.norms span:hover{border-color:var(--cy)}
-.beta{padding:38px 24px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.1),rgba(11,19,43,.8) 70%)}.beta h2{margin-bottom:10px}.beta p{color:var(--mut);max-width:520px;margin:0 auto 22px;font-size:15px}
+.beta{padding:38px 24px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.1),rgba(11,19,43,.8) 70%)}.beta h2{margin-bottom:10px}.beta p{color:var(--mut);max-width:540px;margin:0 auto 22px;font-size:15px}
 /* comentarios */
 .com-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
 .com-box{padding:22px}
@@ -95,16 +95,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>⚡</i>Calculadora NOM</a>
   <div class="links"><a href="#funciones">Funciones</a><a href="#demo">Demo</a><a href="#cascada">Funcionamiento</a><a href="#pasos">Pasos</a><a href="#comentarios">Comentarios</a><a href="#faq">Preguntas</a></div>
-  <a class="btn p" data-app href="https://electrocalcprofss.github.io/app-calculadora-nom001/">Entrar a la beta</a>
+  <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Entrar a la beta</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <div class="eyebrow">NOM-001-SEDE-2012 · Beta abierta</div>
-    <h1>Proyectos eléctricos <em>calculados con precisión</em> y listos para revisión.</h1>
-    <p class="lead">Captura las cargas de tu instalación y dimensiona conductores, protecciones, canalizaciones, tableros y transformadores. Al modificar un dato se actualiza únicamente lo que depende de él, generando memoria en PDF, unifilar DXF y presupuesto.</p>
-    <a class="btn p" data-app href="https://electrocalcprofss.github.io/app-calculadora-nom001/">Solicitar acceso →</a> <a class="btn g" href="#demo">Ver demo interactiva</a>
-    <div class="chips"><span class="chip">12 módulos</span><span class="chip">Cobre y aluminio</span><span class="chip">Memoria PDF</span><span class="chip">Unifilar DXF</span></div>
+    <div class="eyebrow">NOM-001-SEDE-2012 · NOM-007-ENER-2014 · Beta</div>
+    <h1>Proyectos eléctricos <em>calculados con precisión</em> y listos para revisión UVIE.</h1>
+    <p class="lead">Dimensiona circuitos, canalizaciones, tableros, transformadores, cortocircuito IEEE 141 con curvas TCC, malla de tierras IEEE 80 y fotovoltaico 3D con datos satelitales NASA POWER. Genera memoria PDF completa y unifilar DXF en capas.</p>
+    <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Solicitar acceso →</a> <a class="btn g" href="#demo">Ver demo interactiva</a>
+    <div class="chips"><span class="chip">15 módulos técnicos</span><span class="chip">Cortocircuito + TCC</span><span class="chip">Malla IEEE 80</span><span class="chip">FV 3D + NASA POWER</span><span class="chip">Unifilar DXF</span></div>
   </div>
   <div class="hud panel" aria-hidden="true">
     <div class="dots"><b></b><b></b><b></b><span>Motor M-1 · Recálculo</span></div>
@@ -118,14 +118,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 </div></header>
 
 <section id="funciones"><div class="wrap">
-  <div class="eyebrow reveal">Alcance</div><h2 class="reveal">Todo el proyecto en un solo entorno</h2>
-  <p class="sub reveal">Doce módulos enlazados entre sí: los datos capturados en una sección alimentan automáticamente a las siguientes.</p>
+  <div class="eyebrow reveal">Alcance técnico</div><h2 class="reveal">Todo el proyecto en un solo entorno</h2>
+  <p class="sub reveal">Quince módulos enlazados entre sí con criterios normativos vigentes: los datos capturados en una sección alimentan automáticamente a las siguientes.</p>
   <div class="grid g4" id="feats"></div>
 </div></section>
 
 <section id="demo"><div class="wrap">
   <div class="eyebrow reveal">Prueba rápida</div><h2 class="reveal">Cálculo de circuito derivado para motor</h2>
-  <p class="sub reveal">Ajusta los parámetros para verificar en tiempo real la selección de conductor de cobre THW-LS, caída de tensión máxima del 3 % y protección conforme a la Tabla 430-250.</p>
+  <p class="sub reveal">Ajusta los parámetros para verificar en tiempo real la selección de conductor de cobre THW-LS (límite 75 °C en terminales, Art. 110-14(c)), caída de tensión máxima del 3 % y protección conforme a la Tabla 430-250.</p>
   <div class="hud demo reveal">
     <div class="in">
       <label for="d-sis">Sistema de baja tensión</label>
@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
         <div><small>Conductor de tierra</small><strong id="x-g">–</strong></div>
       </div>
       <div class="msg" id="x-msg"></div>
-      <div class="refs">Art. 430-6 y Tabla 430-250 · 430-22 · 310-15 · 210-19 · 430-52 · 250-122. Valores de tablas referenciales.</div>
+      <div class="refs">Art. 110-14(c) · 430-6 y Tabla 430-250 · 430-22 · 310-15 · 210-19 · 430-52 · 250-122. Valores de tablas referenciales.</div>
     </div>
   </div>
 </div></section>
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
     <div class="flow" id="flow">
       <div class="node">Carga<small>potencia en kW / HP</small></div><span class="arrow">→</span>
       <div class="node">Circuito<small>corriente y calibre</small></div><span class="arrow">→</span>
-      <div class="node">Protección<small>ITM y tierra física</small></div><span class="arrow">→</span>
+      <div class="node">Protección<small>ITM, kA y tierra</small></div><span class="arrow">→</span>
       <div class="node">Tablero<small>demanda y balanceo</small></div><span class="arrow">→</span>
       <div class="node">Transformador<small>capacidad y factor K</small></div>
     </div>
@@ -169,23 +169,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 <section id="pasos"><div class="wrap">
   <div class="eyebrow reveal">Flujo de trabajo</div><h2 class="reveal">De los datos al entregable en cuatro pasos</h2><p class="sub"></p>
   <div class="grid g4 steps">
-    <div class="hud step reveal"><h3>Datos generales</h3><p>Sistema eléctrico, altitud, temperatura ambiente, datos del cliente, responsable y logotipo.</p></div>
-    <div class="hud step reveal"><h3>Tableros y cargas</h3><p>Configura tableros generales y derivados, motores, climatización, alumbrado y contactos.</p></div>
-    <div class="hud step reveal"><h3>Revisión normativa</h3><p>Verifica alertas por ampacidad, caída de tensión, protecciones o factor de relleno y ajusta manualmente si lo requieres.</p></div>
-    <div class="hud step reveal"><h3>Exportación</h3><p>Descarga la memoria de cálculo en PDF, el diagrama unifilar en formato DXF y el catálogo de conceptos.</p></div>
+    <div class="hud step reveal"><h3>Datos y DPEA</h3><p>Sistema eléctrico, superficie útil (NOM-007-ENER-2014), altitud, temperatura ambiente, responsable y logotipo.</p></div>
+    <div class="hud step reveal"><h3>Tableros y cargas</h3><p>Configura tableros generales y derivados, motores, A/A, alumbrado, contactos, fuentes 24 Vcd y solar FV.</p></div>
+    <div class="hud step reveal"><h3>Estudios y revisión</h3><p>Valida caída acumulada ≤ 5 %, coordinación de protecciones TCC, cortocircuito IEEE 141 y malla IEEE 80.</p></div>
+    <div class="hud step reveal"><h3>Entregables UVIE</h3><p>Descarga la memoria PDF con plano unifilar y checklist PEC, los archivos DXF por capas y el presupuesto.</p></div>
   </div>
 </div></section>
 
 <section id="normas"><div class="wrap">
-  <div class="eyebrow reveal">Marco normativo</div><h2 class="reveal">Fundamentado artículo por artículo</h2><p class="sub reveal">Cada criterio aplicado incluye su referencia normativa para facilitar la revisión de UVIE.</p>
-  <div class="norms reveal"><span>NOM-001-SEDE-2012</span><span>NMX-J-098-ANCE-2014</span><span>NMX-J-351-1-ANCE-2021</span><span>Art. 210 · 215 · 220</span><span>Art. 240 · 250 · 310</span><span>Art. 430 · 440 · 450</span><span>Art. 460 · 690 · 705</span><span>Art. 700 · 701 · 702</span><span>IEEE C57.110</span></div>
+  <div class="eyebrow reveal">Marco normativo</div><h2 class="reveal">Fundamentado artículo por artículo</h2><p class="sub reveal">Cada criterio aplicado incluye su referencia normativa y checklist PEC para facilitar la revisión de UVIE.</p>
+  <div class="norms reveal"><span>NOM-001-SEDE-2012</span><span>NOM-007-ENER-2014</span><span>NMX-J-098-ANCE-2014</span><span>NMX-J-136-ANCE</span><span>NMX-J-351-1-ANCE-2021</span><span>Art. 110-14(c) · 210 · 215 · 220</span><span>Art. 240 · 250 · 310 · 430</span><span>Art. 440 · 450 · 460 · 480</span><span>Art. 690 · 705 · 725</span><span>IEEE 141 · IEEE Std 80 · C57.110</span></div>
 </div></section>
 
 <section id="beta"><div class="wrap">
   <div class="hud beta reveal">
     <div class="eyebrow">Etapa beta</div><h2>Acceso gratuito durante la fase de pruebas</h2>
-    <p>Registra tu correo electrónico, confírmalo y espera la activación de tu cuenta. Podrás utilizar la plataforma sin costo mientras integramos mejoras basadas en la experiencia de uso real.</p>
-    <a class="btn p" data-app href="https://electrocalcprofss.github.io/app-calculadora-nom001/">Crear cuenta →</a>
+    <p>Registra tu correo electrónico, confírmalo y solicita tu activación por WhatsApp o espera la aprobación del administrador. Utiliza la plataforma sin costo mientras seguimos perfeccionando cada módulo.</p>
+    <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Crear cuenta →</a>
   </div>
 </div></section>
 
@@ -217,11 +217,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
       <div class="com-list" id="com-list">
         <div class="com-item">
           <div class="com-head"><span class="com-author">Ing. Roberto Salas <span class="com-badge">Registrado</span></span><span class="com-cat">Mejora de cálculo</span></div>
-          <p>Sería útil incluir selección rápida para charola tipo escalerilla en el módulo de canalizaciones con su factor de agrupamiento.</p>
+          <p>Excelente la actualización con curvas TCC y malla de tierras IEEE 80. Ayuda mucho tener el checklist PEC ya integrado en la memoria PDF.</p>
         </div>
         <div class="com-item">
           <div class="com-head"><span class="com-author">Arq. Elena Vázquez <span class="com-badge">Registrado</span></span><span class="com-cat">Nueva función</span></div>
-          <p>La exportación a DXF agiliza bastante el dibujo. ¿Podrían añadir simbología para banco de capacitores automático en el unifilar?</p>
+          <p>La consulta satelital de NASA POWER y el render 3D en la pestaña fotovoltaica permiten validar rápido las sombras en azotea y exportar el DXF.</p>
         </div>
       </div>
     </div>
@@ -232,10 +232,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
   <div class="eyebrow reveal">Dudas habituales</div><h2 class="reveal">Preguntas frecuentes</h2><p class="sub"></p>
   <div class="reveal">
     <details><summary>¿Sustituye la firma del ingeniero responsable o de la UVIE?</summary><p>No. Es una herramienta de cálculo y documentación; el ingeniero responsable debe validar y firmar el proyecto conforme a la normativa aplicable. Todos los parámetros son editables y citan su artículo correspondiente.</p></details>
-    <details><summary>¿Se almacenan mis proyectos en la nube?</summary><p>Sí, puedes guardar y abrir tus proyectos directamente en tu cuenta en la nube o exportarlos en PDF y DXF.</p></details>
-    <details><summary>¿Qué información registra el administrador?</summary><p>Únicamente el control de acceso y métricas generales de documentos exportados. No se guarda información confidencial de tus obras ni de tus clientes.</p></details>
-    <details><summary>¿Cómo puedo verificar los valores de las tablas?</summary><p>Los datos referenciales utilizados se incluyen como anexo al final de la memoria de cálculo en PDF para facilitar su cotejo directo contra la NOM-001-SEDE-2012.</p></details>
-    <details><summary>¿Se puede usar desde dispositivos móviles?</summary><p>Es posible consultar resultados desde el teléfono, aunque para capturar proyectos completos se recomienda trabajar en computadora de escritorio o laptop.</p></details>
+    <details><summary>¿Cuándo se activan los estudios de cortocircuito y malla de tierra?</summary><p>Se activan automáticamente cuando la potencia instalada o demandada supera los 100 kW (o puedes encenderlos manualmente en la pestaña Datos), incluyendo curvas de coordinación TCC y diseño IEEE Std 80.</p></details>
+    <details><summary>¿Cómo funciona el módulo Fotovoltaico 3D con NASA POWER?</summary><p>Consulta en línea la irradiación solar (HSP) y temperaturas extremas de tu latitud/longitud, calcula el arreglo, separación anti-sombras, unifilar FV (Art. 690/705) y genera una vista 3D interactiva exportable al PDF.</p></details>
+    <details><summary>¿Se almacenan mis proyectos en la nube?</summary><p>Sí, puedes guardar y abrir tus proyectos directamente en tu cuenta en la nube o exportarlos en PDF y DXF por capas.</p></details>
+    <details><summary>¿Cómo puedo verificar los valores de las tablas?</summary><p>Los datos referenciales utilizados se incluyen como anexo al final de la memoria de cálculo en PDF junto con el checklist PEC de normas de producto (NOM / NMX-ANCE).</p></details>
     <details><summary>¿Tiene algún costo durante la beta?</summary><p>No. El acceso en esta etapa es gratuito e indefinido mientras seguimos refinando los módulos con las sugerencias de los usuarios.</p></details>
   </div>
 </div></section>
@@ -248,7 +248,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 </a>
 
 <script>
-/* ===== Configuración: enlace actualizado a GitHub Pages ===== */
+/* ===== Configuración: enlace oficial actualizado a GitHub Pages ===== */
 const APP_URL='https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/';
 const WHATSAPP_NUM='5216184455296';
 const PRIVACY_URL='';   // dirección de tu aviso de privacidad
@@ -258,24 +258,29 @@ document.getElementById('btn-wa-landing').href=`https://wa.me/${WHATSAPP_NUM.rep
 document.getElementById('priv').href=PRIVACY_URL||'#';document.getElementById('terms').href=TERMS_URL||'#';
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* ===== Funciones ===== */
-const F=[['Datos','Sistema NMX-J-098, altitud, temperatura, cliente, ingeniero y tu logo.','M9 3h6a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2V4a1 1 0 0 1 1-1zM8 11h8M8 15h6'],
-['Transformador','Media tensión 15, 25 y 35 kV, capacidades estándar y factor K con advertencia.','M3 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M12 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0'],
-['Cargas','Motobombas, compresores, A/A, alumbrado, contactos y transformadores secos con su arranque.','M13 2L4 14h7l-1 8 9-12h-7z'],
-['Circuitos','Cobre y aluminio, 18 aislamientos, ampacidad corregida, caída y protección. Todo editable.','M3 12h5l2-5 4 10 2-5h5'],
-['Canalizaciones','Tubo PVC o EMT en mm y pulgadas, con advertencia si no cumple la ocupación.','M3 9h18v6H3zM8 9v6M16 9v6'],
-['Cuadro de cargas','Tableros TG y TD, demanda, fases y desbalance con alerta. Balanceo en un clic.','M4 4h16v16H4zM4 10h16M10 4v16'],
-['Diagrama unifilar','Con simbología convencional, editable y exportable a AutoCAD (DXF).','M12 3v5M12 8H6v5M12 8h6v5M4 13h4v4H4zM16 13h4v4h-4z'],
+/* ===== Funciones (15 módulos completos) ===== */
+const F=[
+['Datos y DPEA','Sistema NMX-J-098, servicio residencial sin subestación, verificación DPEA (NOM-007-ENER-2014) y logo.','M9 3h6a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2V4a1 1 0 0 1 1-1zM8 11h8M8 15h6'],
+['Transformador','Media tensión 15, 25 y 35 kV, capacidades estándar, derrateo por altitud y factor K con alerta.','M3 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M12 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0'],
+['Cargas','Motobombas, compresores, A/A, alumbrado, contactos y transformadores secos con su tipo de arranque.','M13 2L4 14h7l-1 8 9-12h-7z'],
+['Circuitos','Cobre y aluminio, 18 aislamientos, límite 75 °C en terminales (110-14(c)), caída individual y acumulada ≤ 5 %.','M3 12h5l2-5 4 10 2-5h5'],
+['Canalizaciones','Tubo PVC o EMT en mm y pulgadas, con advertencia automática si supera el porcentaje de ocupación.','M3 9h18v6H3zM8 9v6M16 9v6'],
+['Cuadro de cargas','Tableros TG y TD, demanda Art. 220, coordinación de interruptores y balanceo de fases en un clic.','M4 4h16v16H4zM4 10h16M10 4v16'],
+['Diagrama unifilar','Simbología convencional NMX-J-136-ANCE, cajetín de datos, etiquetas editables y exportación DXF por capas.','M12 3v5M12 8H6v5M12 8h6v5M4 13h4v4H4zM16 13h4v4h-4z'],
+['Cortocircuito + TCC','Cálculo IEEE 141 por nodo, verificación de kA interruptivos y gráfica logarítmica de curvas TCC.','M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM13 8l-3 5h4l-3 5'],
+['Malla de tierra','Diseño IEEE Std 80 con optimización automática, tensiones de paso/contacto y soldaduras exotérmicas.','M4 6h16M4 12h16M4 18h16M6 4v16M12 4v16M18 4v16'],
 ['UPS y plantas','Banco de baterías por autonomía y planta de emergencia. Art. 700, 701 y 702.','M3 8h15v8H3zM18 11h3v2h-3M6 11v2M9 11v2'],
-['Capacitores','kVAR para llevar el factor de potencia a 0.95, con alerta si queda bajo 95 %.','M12 3v7M12 14v7M6 10h12M6 14h12'],
-['Fotovoltaico','Strings, inversor, protecciones, datos NASA POWER y render 3D. Art. 690 y 705.','M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'],
-['Presupuesto','Materiales desde el proyecto y mano de obra con la Ley Federal del Trabajo. Uso interno.','M4 4h16v16H4zM8 8h8M8 12h3M13 12h3M8 16h3M13 16h3'],
-['Memoria de cálculo','PDF con tu logo, índice, cálculo paso a paso, unifilar y anexos NOM.','M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6']];
+['Fuentes 24 Vcd','Cargas de control 12/24/48 Vcd, redundancia 1+1, baterías y clasificación Clase 1 / Clase 2 (Art. 725).','M9 2v4M15 2v4M6 6h12v4a6 6 0 0 1-12 0zM12 16v6'],
+['Capacitores','Banco de kVAR para llevar el factor de potencia a 0.95 (Art. 460), con alerta si queda bajo 95 %.','M12 3v7M12 14v7M6 10h12M6 14h12'],
+['Fotovoltaico 3D','Datos satelitales NASA POWER, cálculo anti-sombras, visor 3D interactivo y unifilar FV DXF (Art. 690/705).','M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'],
+['Presupuesto','Catálogo de materiales automático desde el proyecto y mano de obra con FSR de la Ley Federal del Trabajo.','M4 4h16v16H4zM8 8h8M8 12h3M13 12h3M8 16h3M13 16h3'],
+['Memoria PDF UVIE','Índice dinámico, desarrollo artículo por artículo, lámina unifilar, curvas TCC, render 3D y checklist PEC.','M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6']
+];
 document.getElementById('feats').innerHTML=F.map((f,i)=>`<div class="hud feat reveal"><span class="n">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${f[2]}"/></svg><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 
 /* ===== Panel del hero ===== */
 setTimeout(()=>{[['r1',.95],['r2',.32],['r3',.74]].forEach(([id,v])=>document.getElementById(id).style.strokeDashoffset=226*(1-v))},350);
-const L=[['or','› Carga M-1 modificada: 25 HP'],['ok','✓ Circuito: 68 A · #3 Cu THW-LS'],['ok','✓ Protección: ITM 125 A · tierra #6'],['ok','✓ Tablero TD-1: demanda 69.5 kVA'],['ok','✓ Transformador: 112.5 kVA · K-9 sugerido'],['or','· 13 circuitos sin cambios']];
+const L=[['or','› Carga M-1 modificada: 25 HP'],['ok','✓ Circuito: 68 A · #3 Cu THW-LS (75 °C)'],['ok','✓ Protección: ITM 125 A · tierra #6 · ΔV acum. 2.4 %'],['ok','✓ Tablero TD-1: demanda 69.5 kVA · Icc 14.2 kA'],['ok','✓ Transformador: 112.5 kVA · K-9 sugerido'],['or','· 13 circuitos sin cambios']];
 const log=document.getElementById('log');let li=0;function tick(){if(li===0)log.innerHTML='';if(li<L.length){const [c,t]=L[li];log.innerHTML+=`<div class="${c}">${t}</div>`;}li=(li+1)%(L.length+2);if(li===0)setTimeout(tick,200);else setTimeout(tick,li>=L.length?1800:700)}tick();
 
 /* ===== Demo (mismos criterios que la calculadora) ===== */
