@@ -65,6 +65,35 @@ input[type=range]{accent-color:var(--or)}select:focus,input:focus{outline:1px so
 .steps{counter-reset:s}.step{padding:18px;counter-increment:s}.step::before{content:counter(s,decimal-leading-zero);font:500 22px "IBM Plex Mono",monospace;color:var(--cy);display:block;margin-bottom:6px;text-shadow:0 0 12px rgba(56,189,248,.4)}.step h3{margin:0 0 6px;font-size:15px;font-weight:600}.step p{margin:0;color:var(--mut);font-size:13.5px}
 .norms{display:flex;flex-wrap:wrap;gap:8px}.norms span{padding:7px 12px;border:1px solid rgba(56,189,248,.2);border-radius:6px;background:rgba(11,19,43,.6);font:400 12.5px "IBM Plex Mono",monospace;color:var(--ink);transition:border-color .2s}.norms span:hover{border-color:var(--cy)}
 .beta{padding:38px 24px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.1),rgba(11,19,43,.8) 70%)}.beta h2{margin-bottom:10px}.beta p{color:var(--mut);max-width:540px;margin:0 auto 22px;font-size:15px}
+/* pagos y suscripcion */
+.pay-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:stretch}
+.plan-card{padding:26px;display:flex;flex-direction:column;background:radial-gradient(circle at 85% 0%,rgba(255,90,10,.12),rgba(11,19,43,.85) 65%)}
+.plan-badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font:500 11.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--ok);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.plan-card h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.plan-price{display:flex;align-items:baseline;gap:8px;margin:8px 0 4px}
+.plan-price strong{font:700 40px/1 "IBM Plex Mono",monospace;color:var(--ink)}
+.plan-price span{color:var(--mut);font-size:14px}
+.plan-note{margin:0 0 18px;font-size:13.5px;color:var(--cy)}
+.plan-list{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--mut)}
+.plan-list li{position:relative;padding-left:22px;line-height:1.5}
+.plan-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:700}
+.plan-list strong{color:var(--ink);font-weight:600}
+.plan-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.stripe-note{display:flex;align-items:center;justify-content:center;gap:8px;font:12px "IBM Plex Mono",monospace;color:var(--mut);padding:9px 12px;border-radius:8px;background:rgba(6,11,30,.6);border:1px solid rgba(56,189,248,.16);text-align:center}
+.pay-steps{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pay-steps h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.pay-step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid rgba(56,189,248,.14);border-radius:8px;background:rgba(6,11,30,.55)}
+.pay-step b{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font:600 13px "IBM Plex Mono",monospace;color:var(--cy);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28)}
+.pay-step h4{margin:0 0 3px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.pay-step p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.5}
+.pay-step strong{color:var(--ink);font-weight:600}
+.pay-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.trust-card{padding:18px;display:flex;gap:12px;align-items:flex-start}
+.trust-card svg{width:22px;height:22px;stroke:var(--ok);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.trust-card h4{margin:0 0 4px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.trust-card p{margin:0;font-size:13px;color:var(--mut);line-height:1.5}
+.trust-card strong{color:var(--ink);font-weight:600}
+.hero-subnote{margin:12px 0 0;font-size:13px;color:var(--mut)}.hero-subnote strong{color:var(--ok);font-weight:500}
 /* comentarios */
 .com-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
 .com-box{padding:22px}
@@ -86,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,#25D366,#16a34a);color:#04130a;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 25px -5px rgba(37,211,102,.65);transition:transform .2s,box-shadow .2s}
 .wa-float:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 30px -4px rgba(37,211,102,.85)}
 .wa-float svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
-@media(max-width:900px){.hero .wrap,.demo,.com-grid{grid-template-columns:1fr}.demo .in{border-right:0;border-bottom:1px solid var(--line)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}nav .links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:900px){.hero .wrap,.demo,.com-grid,.pay-grid,.pay-trust{grid-template-columns:1fr}.demo .in{border-right:0;border-bottom:1px solid var(--line)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}nav .links{display:none}nav .btn{margin-left:auto}}
 @media(max-width:520px){.g4{grid-template-columns:1fr}.arrow{display:none}section{padding:56px 0}.wa-float span{display:none}.wa-float{padding:14px;border-radius:50%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -94,16 +123,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>⚡</i>Calculadora NOM</a>
-  <div class="links"><a href="#funciones">Funciones</a><a href="#demo">Demo</a><a href="#cascada">Funcionamiento</a><a href="#pasos">Pasos</a><a href="#comentarios">Comentarios</a><a href="#faq">Preguntas</a></div>
-  <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Entrar a la beta</a>
+  <div class="links"><a href="#funciones">Funciones</a><a href="#demo">Demo</a><a href="#cascada">Funcionamiento</a><a href="#pasos">Pasos</a><a href="#pagos">Pagos y plan</a><a href="#comentarios">Comentarios</a><a href="#faq">Preguntas</a></div>
+  <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Prueba 3 días gratis</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <div class="eyebrow">NOM-001-SEDE-2012 · NOM-007-ENER-2014 · Beta</div>
+    <div class="eyebrow">NOM-001-SEDE-2012 · NOM-007-ENER-2014 · 3 días gratis</div>
     <h1>Proyectos eléctricos <em>calculados con precisión</em> y listos para revisión UVIE.</h1>
     <p class="lead">Dimensiona circuitos, canalizaciones, tableros, transformadores, cortocircuito IEEE 141 con curvas TCC, malla de tierras IEEE 80 y fotovoltaico 3D con datos satelitales NASA POWER. Genera memoria PDF completa y unifilar DXF en capas.</p>
-    <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Solicitar acceso →</a> <a class="btn g" href="#demo">Ver demo interactiva</a>
+    <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Iniciar prueba gratis de 3 días →</a> <a class="btn g" href="#pagos">Cómo funcionan los pagos</a>
+    <p class="hero-subnote"><strong>3 días gratis</strong> con acceso completo · Después <strong>$99 MXN/mes</strong> con Stripe · Cancela cuando quieras desde <em>Mi suscripción</em>.</p>
     <div class="chips"><span class="chip">15 módulos técnicos</span><span class="chip">Cortocircuito + TCC</span><span class="chip">Malla IEEE 80</span><span class="chip">FV 3D + NASA POWER</span><span class="chip">Unifilar DXF</span></div>
   </div>
   <div class="hud panel" aria-hidden="true">
@@ -181,11 +211,83 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
   <div class="norms reveal"><span>NOM-001-SEDE-2012</span><span>NOM-007-ENER-2014</span><span>NMX-J-098-ANCE-2014</span><span>NMX-J-136-ANCE</span><span>NMX-J-351-1-ANCE-2021</span><span>Art. 110-14(c) · 210 · 215 · 220</span><span>Art. 240 · 250 · 310 · 430</span><span>Art. 440 · 450 · 460 · 480</span><span>Art. 690 · 705 · 725</span><span>IEEE 141 · IEEE Std 80 · C57.110</span></div>
 </div></section>
 
-<section id="beta"><div class="wrap">
-  <div class="hud beta reveal">
-    <div class="eyebrow">Etapa beta</div><h2>Acceso gratuito durante la fase de pruebas</h2>
-    <p>Registra tu correo electrónico, confírmalo y solicita tu activación por WhatsApp o espera la aprobación del administrador. Utiliza la plataforma sin costo mientras seguimos perfeccionando cada módulo.</p>
-    <a class="btn p" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Crear cuenta →</a>
+<section id="pagos"><div class="wrap">
+  <div class="eyebrow reveal">Suscripción y pagos</div>
+  <h2 class="reveal">Prueba 3 días gratis y paga de forma segura con Stripe</h2>
+  <p class="sub reveal">Comienza sin costo durante 3 días con acceso total a la plataforma. Si decides continuar, la suscripción es de $99 MXN/mes y puedes cancelarla en cualquier momento desde Mi suscripción.</p>
+  <div class="pay-grid reveal">
+    <div class="hud plan-card">
+      <span class="plan-badge">3 días de prueba gratis</span>
+      <h3>Suscripción mensual completa</h3>
+      <div class="plan-price"><strong>$99</strong><span>MXN / mes</span></div>
+      <p class="plan-note">Al finalizar tu prueba gratuita de 3 días</p>
+      <ul class="plan-list">
+        <li>Acceso completo a los <strong>15 módulos técnicos</strong> NOM-001-SEDE-2012</li>
+        <li>Guardado y respaldo de tus proyectos en la nube</li>
+        <li>Exportación ilimitada de <strong>memoria PDF UVIE</strong> y <strong>unifilar DXF</strong></li>
+        <li>Pago seguro con tarjeta de débito o crédito mediante <strong>Stripe</strong> o por <strong>transferencia bancaria</strong> vía WhatsApp</li>
+        <li>Sin plazos forzosos: cancela cuando quieras desde <strong>Mi suscripción</strong></li>
+      </ul>
+      <div class="plan-foot">
+        <a class="btn p" style="width:100%;justify-content:center" data-app href="https://electrocalcprofss.github.io/APP-CALCULADORA-NOM-001/">Iniciar prueba gratis de 3 días →</a>
+        <a class="btn g" style="width:100%;justify-content:center" data-wa-transfer href="#" target="_blank" rel="noopener">Pagar por transferencia vía WhatsApp</a>
+        <div class="stripe-note">🔒 Pago encriptado con Stripe · También aceptamos transferencia</div>
+      </div>
+    </div>
+    <div class="hud pay-steps">
+      <h3>¿Cómo funciona el pago paso a paso?</h3>
+      <div class="pay-step">
+        <b>01</b>
+        <div>
+          <h4>Crea tu cuenta y disfruta 3 días gratis</h4>
+          <p>Entra a la Calculadora Eléctrica, regístrate con tu correo electrónico y comienza a usar todos los módulos durante <strong>3 días sin costo</strong>.</p>
+        </div>
+      </div>
+      <div class="pay-step">
+        <b>02</b>
+        <div>
+          <h4>Entra a «Mi suscripción» dentro de la app</h4>
+          <p>Cuando quieras activar tu plan (o al terminar tu prueba gratuita), abre el apartado <strong>Mi suscripción</strong> en la aplicación y selecciona el plan mensual de <strong>$99 MXN/mes</strong>.</p>
+        </div>
+      </div>
+      <div class="pay-step">
+        <b>03</b>
+        <div>
+          <h4>Elige tu forma de pago: Stripe o transferencia</h4>
+          <p>Paga con tarjeta de débito o crédito (Visa, Mastercard o AMEX) en la pasarela oficial de <strong>Stripe</strong> con activación al instante, o realiza tu pago por <strong>transferencia bancaria</strong> contactándonos directamente por <a data-wa-transfer href="#" target="_blank" rel="noopener" style="color:var(--cy);text-decoration:underline">WhatsApp</a>.</p>
+        </div>
+      </div>
+      <div class="pay-step">
+        <b>04</b>
+        <div>
+          <h4>Administra o cancela en cualquier momento</h4>
+          <p>Desde <strong>Mi suscripción</strong> puedes consultar tu estado, actualizar tu método de pago o <strong>cancelar tu suscripción en un clic</strong> sin llamadas ni penalizaciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pay-trust reveal" aria-label="Garantías de pago seguro">
+    <div class="hud trust-card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div>
+        <h4>Pago 100 % seguro con Stripe</h4>
+        <p>Los cobros se procesan directamente en la pasarela oficial de <strong>Stripe</strong>, certificada con el máximo estándar de seguridad bancaria (<strong>PCI-DSS Nivel 1</strong>).</p>
+      </div>
+    </div>
+    <div class="hud trust-card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <div>
+        <h4>Tu tarjeta nunca se guarda aquí</h4>
+        <p>Toda tu información viaja cifrada (SSL/TLS). La calculadora <strong>no tiene acceso ni almacena</strong> los datos de tu tarjeta de débito o crédito.</p>
+      </div>
+    </div>
+    <div class="hud trust-card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+      <div>
+        <h4>Sin cargos ocultos ni plazos</h4>
+        <p>Pagas exactamente <strong>$99 MXN/mes</strong> después de tus 3 días gratis y puedes cancelar en cualquier momento desde <strong>Mi suscripción</strong>.</p>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -236,15 +338,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);fon
     <details><summary>¿Cómo funciona el módulo Fotovoltaico 3D con NASA POWER?</summary><p>Consulta en línea la irradiación solar (HSP) y temperaturas extremas de tu latitud/longitud, calcula el arreglo, separación anti-sombras, unifilar FV (Art. 690/705) y genera una vista 3D interactiva exportable al PDF.</p></details>
     <details><summary>¿Se almacenan mis proyectos en la nube?</summary><p>Sí, puedes guardar y abrir tus proyectos directamente en tu cuenta en la nube o exportarlos en PDF y DXF por capas.</p></details>
     <details><summary>¿Cómo puedo verificar los valores de las tablas?</summary><p>Los datos referenciales utilizados se incluyen como anexo al final de la memoria de cálculo en PDF junto con el checklist PEC de normas de producto (NOM / NMX-ANCE).</p></details>
-    <details><summary>¿Tiene algún costo durante la beta?</summary><p>No. El acceso en esta etapa es gratuito e indefinido mientras seguimos refinando los módulos con las sugerencias de los usuarios.</p></details>
+    <details><summary>¿Cuánto cuesta la calculadora y cómo funciona la prueba gratis?</summary><p>Al crear tu cuenta obtienes <strong>3 días de prueba gratis</strong> con acceso completo a los 15 módulos. Al terminar la prueba, puedes continuar con la suscripción mensual de <strong>$99 MXN/mes</strong> sin plazos forzosos.</p></details>
+    <details><summary>¿Cómo hago mi pago y qué tan seguro es?</summary><p>Puedes pagar con tarjeta de débito o crédito (Visa, Mastercard y AMEX) desde el apartado <strong>Mi suscripción</strong> mediante <strong>Stripe</strong>, con cifrado bancario y activación automática (la calculadora nunca almacena los datos de tu tarjeta). Si prefieres pagar por <strong>transferencia bancaria</strong>, solo contáctanos por <a data-wa-transfer href="#" target="_blank" rel="noopener" style="color:var(--cy);text-decoration:underline">WhatsApp</a> para recibir los datos y activar tu cuenta.</p></details>
+    <details><summary>¿Cómo puedo cancelar mi suscripción?</summary><p>Puedes cancelar en cualquier momento desde el menú <strong>Mi suscripción</strong> dentro de la aplicación, sin trámites ni penalizaciones. Seguirás teniendo acceso hasta el final del periodo ya pagado.</p></details>
   </div>
 </div></section>
 
-<footer><div class="wrap"><div>© <span id="yr"></span> Calculadora Eléctrica NOM-001-SEDE-2012 · Versión beta</div><div>Herramienta de apoyo: los resultados deben ser revisados por el ingeniero responsable. <a href="#" id="priv">Aviso de privacidad</a> · <a href="#" id="terms">Términos de uso</a></div></div></footer>
+<footer><div class="wrap"><div>© <span id="yr"></span> Calculadora Eléctrica NOM-001-SEDE-2012</div><div>Herramienta de apoyo: los resultados deben ser revisados por el ingeniero responsable. <a href="#" id="priv">Aviso de privacidad</a> · <a href="#" id="terms">Términos de uso</a></div></div></footer>
 
-<a id="btn-wa-landing" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Solicitar activación por WhatsApp">
+<a id="btn-wa-landing" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Soporte por WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.01 1.06-3.86-.27-.43A10.56 10.56 0 0 1 5.4 16c0-5.84 4.76-10.6 10.6-10.6S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.89-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
-  <span>Soporte / Activación WhatsApp</span>
+  <span>Soporte WhatsApp</span>
 </a>
 
 <script>
@@ -255,6 +359,8 @@ const PRIVACY_URL='';   // dirección de tu aviso de privacidad
 const TERMS_URL='';     // dirección de tus términos de uso
 document.querySelectorAll('[data-app]').forEach(a=>a.href=APP_URL);
 document.getElementById('btn-wa-landing').href=`https://wa.me/${WHATSAPP_NUM.replace(/\D/g,'')}?text=${encodeURIComponent('Hola, me interesa acceder a la Calculadora Eléctrica NOM-001-SEDE-2012.')}`;
+const WA_TRANSFER_URL=`https://wa.me/${WHATSAPP_NUM.replace(/\D/g,'')}?text=${encodeURIComponent('Hola, quiero pagar mi suscripción de la Calculadora Eléctrica NOM-001-SEDE-2012 por transferencia bancaria.')}`;
+document.querySelectorAll('[data-wa-transfer]').forEach(a=>a.href=WA_TRANSFER_URL);
 document.getElementById('priv').href=PRIVACY_URL||'#';document.getElementById('terms').href=TERMS_URL||'#';
 document.getElementById('yr').textContent=new Date().getFullYear();
 
